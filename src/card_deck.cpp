@@ -26,16 +26,28 @@ int CardDeck::get_card_count() const {
     return bottom->get_card_count() + middle->get_card_count() + top->get_card_count();
 }
 
+// Consider saving card counts in variables
 Card *CardDeck::get_random_card() const {
     Card *card = nullptr;
     if(GDVIRTUAL_CALL(_get_random_card, card)) {
         return card;
     }
 
-    // To Do
-    //return nullptr;
-    // Temp hack
-    return middle->get_random_card();
+    if(is_empty()) {
+        return nullptr;
+    }
+
+    int index = UtilityFunctions::randi() % get_card_count();
+
+    if(index < bottom->get_card_count()) {
+        return cast_to<Card>(bottom->get_child(index));
+    }
+    index -= bottom->get_card_count();
+    if(index < middle->get_card_count()) {
+        return cast_to<Card>(middle->get_child(index));
+    }
+    index -= middle->get_card_count();
+    return cast_to<Card>(top->get_child(index));
 }
 
 // This doesn't actually delete the card, so may need to implement that later
