@@ -33,7 +33,9 @@ Card *CardDeck::get_random_card() const {
     }
 
     // To Do
-    return nullptr;
+    //return nullptr;
+    // Temp hack
+    return middle->get_random_card();
 }
 
 // This doesn't actually delete the card, so may need to implement that later
