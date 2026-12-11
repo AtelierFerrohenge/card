@@ -11,9 +11,12 @@ public:
     Card() = default;
     ~Card() override = default;
 
-    // Consider adding a variadic function to quickly set up signals
-    // Possibly unnecessary
+    void set_orientation(int p_orientation);
+    int get_orientation() const;
 
 protected:
     static void _bind_methods();
+
+private:
+    int orientation = 0;
 };

@@ -12,7 +12,6 @@
 #include "card_group.h"
 #include "card_stack.h"
 #include "card_deck.h"
-#include "mixins/card_visibility.h"
 
 using namespace godot;
 
@@ -27,7 +26,6 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
     GDREGISTER_CLASS(CardGroup);
     GDREGISTER_CLASS(CardStack);
     GDREGISTER_CLASS(CardDeck);
-    GDREGISTER_CLASS(CardVisibility);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
