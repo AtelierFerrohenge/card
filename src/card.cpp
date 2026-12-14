@@ -9,6 +9,14 @@ int Card::get_orientation() const {
     return orientation;
 }
 
+void Card::_notification(int p_what) {
+    switch (p_what) {
+        case NOTIFICATION_UNPARENTED:
+            emit_signal("group_changed", this);
+            break;
+    }
+}
+
 void Card::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_orientation", "orientation"), &Card::set_orientation);
     ClassDB::bind_method(D_METHOD("get_orientation"), &Card::get_orientation);

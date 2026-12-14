@@ -11,6 +11,8 @@ public:
     Card() = default;
     ~Card() override = default;
 
+    void _notification(int p_what);
+
     void set_orientation(int p_orientation);
     int get_orientation() const;
 
